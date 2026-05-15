@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>价格清单</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background: #1a73e8;
+            color: #fff;
+            font-size: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #e8f0fe;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #1a73e8;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        tr:hover { background: #f8f9fa; }
+        .checkbox-col { width: 40px; text-align: center; }
+        .price-col { width: 120px; text-align: right; font-weight: 500; color: #d93025; }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .total-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 2px solid #1a73e8;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+        }
+        .total-label {
+            font-size: 16px;
+            color: #666;
+        }
+        .total-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d93025;
+        }
+        .category {
+            background: #f0f7ff;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+        .container { margin-bottom: 80px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>大疆机场部署清单</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th class="checkbox-col">选择</th>
+                    <th>产品名称</th>
+                    <th>简介</th>
+                    <th class="price-col">指导价</th>
+                </tr>
+            </thead>
+            <tbody id="list">
+                <tr><td class="category" colspan="4">硬件设备</td></tr>
+                <tr data-price="78900">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>大疆M4T3</td>
+                    <td class="desc">机巢，包含一年行业无忧旗舰版机损服务</td>
+                    <td class="price-col">¥78,900.00</td>
+                </tr>
+                <tr data-price="41099">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>经纬M4TD</td>
+                    <td class="desc">热成像无人机，包含1块电池，包含一年行业无忧旗舰版机损服务</td>
+                    <td class="price-col">¥41,099.00</td>
+                </tr>
+                <tr data-price="1499">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>DJI AS1 语音器</td>
+                    <td class="desc">喊话器</td>
+                    <td class="price-col">¥1,499.00</td>
+                </tr>
+                <tr data-price="1398">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>DJI 增强图传模块</td>
+                    <td class="desc">4G图传模块</td>
+                    <td class="price-col">¥1,398.00</td>
+                </tr>
+                <tr data-price="9000">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>DJI RC Plus2行业版</td>
+                    <td class="desc">无人机专用检修遥控器</td>
+                    <td class="price-col">¥9,000.00</td>
+                </tr>
+                <tr data-price="1999">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>经纬M4D系列无人机电池</td>
+                    <td class="desc">DJI Matrice 4D 系列电池</td>
+                    <td class="price-col">¥1,999.00</td>
+                </tr>
+
+                <tr><td class="category" colspan="4">基础建设</td></tr>
+                <tr data-price="2000">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>现场勘查</td>
+                    <td class="desc">根据机场部署点位进行现场勘查、对部署点位的地面情况、气候环境、周边建筑高度、信号传输范围、备降点选取等进行实地评估，现场出试飞报告</td>
+                    <td class="price-col">¥2,000.00</td>
+                </tr>
+                <tr data-price="1500">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>混泥土底座施工</td>
+                    <td class="desc">采用C25混泥土浇筑，原浆2压光，平整度要求+-4mm，倾斜度&lt;5度，打孔或预埋M10螺栓，含人员施工费用</td>
+                    <td class="price-col">¥1,500.00</td>
+                </tr>
+                <tr data-price="2000">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>钢架底座材料</td>
+                    <td class="desc">采用40mm的304不锈钢方通或镀锌方通进行定制加工，做好防腐蚀喷漆，高度不低于200mm，含人员施工费用</td>
+                    <td class="price-col">¥2,000.00</td>
+                </tr>
+                <tr data-price="3000">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>电源线及配电箱材料</td>
+                    <td class="desc">2.5平方三芯户外护套线缆、PVC管材、PVC弯头接口、PVC直接口、PVC绝缘胶带、针线端子、扎带、防灭火泥、3M双面胶、绝缘手套、独立2P/16A空气开关、人工费、含人员施工费用</td>
+                    <td class="price-col">¥3,000.00</td>
+                </tr>
+                <tr data-price="1000">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>防雷接地</td>
+                    <td class="desc">防雷接地线使用聚氯乙烯绝缘地线，2.5平方双色接地线；防雷扁钢钢条使用镀锌材质，规格40mm*4mm，含人员施工费用</td>
+                    <td class="price-col">¥1,000.00</td>
+                </tr>
+
+                <tr><td class="category" colspan="4">保险</td></tr>
+                <tr data-price="10200">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>无人机机损险</td>
+                    <td class="desc">第一年原厂覆盖，第二年开始建议购买</td>
+                    <td class="price-col">¥10,200.00</td>
+                </tr>
+                <tr data-price="11800">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>机场保险</td>
+                    <td class="desc">第一年原厂覆盖，第二年开始建议购买，该报价为两年</td>
+                    <td class="price-col">¥11,800.00</td>
+                </tr>
+                <tr data-price="4800">
+                    <td class="checkbox-col"><input type="checkbox"></td>
+                    <td>无人机第三方责任保险</td>
+                    <td class="desc">无人机三责险100W每年，单次赔付上限50W，可选，建议第一年开始买，该报价为两年</td>
+                    <td class="price-col">¥4,800.00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="total-bar">
+        <span class="total-label">已选项目总价</span>
+        <span class="total-amount" id="total">¥0.00</span>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const totalEl = document.getElementById('total');
+
+        function updateTotal() {
+            let total = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    const row = cb.closest('tr');
+                    const price = parseInt(row.dataset.price || 0);
+                    total += price;
+                }
+            });
+            totalEl.textContent = '¥' + total.toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateTotal));
+    </script>
+</body>
+</html>
